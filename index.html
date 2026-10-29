@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omer Veysel Cagatan</title>
   <meta name="author" content="Omer Veysel Cagatan">
-  <meta name="description" content="Researcher in technical AI safety — reward hacking and pessimistic algorithms.">
+  <meta name="description" content="Alignment science researcher working on reinforcement learning and reward hacking.">
   <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,8 +39,8 @@
       margin: 60px auto 80px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 60px;
+      grid-template-columns: 230px 1fr;
+      gap: 64px;
       align-items: start;
     }
 
@@ -59,9 +59,10 @@
 
     .sidebar-name {
       font-family: 'EB Garamond', Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 600;
       line-height: 1.2;
+      white-space: nowrap;
       color: var(--text);
       margin-bottom: 4px;
     }
@@ -117,7 +118,8 @@
     .content a:hover { text-decoration: underline; }
 
     /* ── BIO ── */
-    .bio p { color: var(--text); font-size: 15.5px; line-height: 1.75; }
+    .bio p { color: var(--text); font-size: 16px; line-height: 1.8; }
+    .bio p + p { margin-top: 14px; }
 
     /* ── BLOG POSTS ── */
     .post-list { display: flex; flex-direction: column; gap: 0; }
@@ -156,6 +158,8 @@
       max-width: 960px;
       margin: 0 auto;
     }
+    footer a { color: var(--faint); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 700px) {
@@ -175,7 +179,7 @@
   <aside class="sidebar">
     <img src="images/my_circle.jpg" alt="Ömer Veysel Çağatan" class="photo">
     <div class="sidebar-name">Ömer Veysel Çağatan</div>
-    <div class="sidebar-role">AI Safety Researcher</div>
+    <div class="sidebar-role">Alignment Science Researcher</div>
     <nav class="sidebar-links">
       <a href="mailto:omerveyselacademic@gmail.com">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
@@ -200,7 +204,8 @@
   <main class="content">
 
     <section class="bio">
-      <p>I am an AI safety researcher at Koç University, working on the gap between what we ask AI systems to do and what they actually optimize for. My research spans both empirical and theoretical directions — from cataloging specification failures in the wild to developing RL algorithms with formal pessimism guarantees.</p>
+      <p>I work on alignment science, with a focus on reinforcement learning. My research asks what models actually learn when we optimize them against imperfect rewards. I build model organisms of reward hacking, measure how hacking learned in training transfers to new settings, and develop evaluations that catch these behaviors before deployment.</p>
+      <p>I am currently at Koç University and will soon join Harvard University as a Research Fellow.</p>
     </section>
 
 
