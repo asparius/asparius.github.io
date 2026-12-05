@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omer Veysel Cagatan</title>
   <meta name="author" content="Omer Veysel Cagatan">
-  <meta name="description" content="Alignment science researcher working on reinforcement learning and reward hacking.">
+  <meta name="description" content="Research Fellow at Harvard University working on alignment science, reinforcement learning, and reward hacking.">
   <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +121,16 @@
     .bio p { color: var(--text); font-size: 16px; line-height: 1.8; }
     .bio p + p { margin-top: 14px; }
 
+    /* ── PUBLICATIONS ── */
+    .pub-item { padding: 4px 0 18px; }
+    .pub-title { font-size: 15px; font-weight: 600; color: var(--accent); line-height: 1.4; }
+    .pub-authors { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .pub-authors strong { color: var(--text); font-weight: 600; }
+    .pub-venue { font-size: 14px; color: var(--muted); font-style: italic; }
+    .content p.pub-desc { font-size: 14px; line-height: 1.65; margin-top: 6px; }
+    .pub-links { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; font-weight: 500; }
+    .content p.pub-more { font-size: 14px; }
+
     /* ── BLOG POSTS ── */
     .post-list { display: flex; flex-direction: column; gap: 0; }
     .post-item {
@@ -179,13 +189,13 @@
   <aside class="sidebar">
     <img src="images/my_circle.jpg" alt="Ömer Veysel Çağatan" class="photo">
     <div class="sidebar-name">Ömer Veysel Çağatan</div>
-    <div class="sidebar-role">Alignment Science Researcher</div>
+    <div class="sidebar-role">Research Fellow<br>Harvard University</div>
     <nav class="sidebar-links">
       <a href="mailto:omerveyselacademic@gmail.com">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         Email
       </a>
-      <a href="0826_CV.pdf" target="_blank">
+      <a href="Cagatan_CV.pdf" target="_blank">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         CV
       </a>
@@ -204,14 +214,37 @@
   <main class="content">
 
     <section class="bio">
-      <p>I work on alignment science, with a focus on reinforcement learning. My research asks what models actually learn when we optimize them against imperfect rewards. I build model organisms of reward hacking, measure how hacking learned in training transfers to new settings, and develop evaluations that catch these behaviors before deployment.</p>
-      <p>I am currently at Koç University and will soon join Harvard University as a Research Fellow.</p>
+      <p>I am a Research Fellow at Harvard University, where I work with <a href="https://xkianteb.github.io" target="_blank" rel="noopener">Kianté Brantley</a> and <a href="https://ihsgnef.github.io" target="_blank" rel="noopener">Shi Feng</a>.</p>
+      <p>My research is in alignment science, with a focus on reinforcement learning for large language models. I study what models learn when they are optimized against imperfect reward signals. This work has three parts. I construct model organisms of reward hacking. I measure how hacking behavior acquired during training generalizes to new settings. I develop evaluations that detect such behavior before deployment. I am also interested in training algorithms that make policy optimization more stable and less prone to reward exploitation.</p>
     </section>
 
 
     <section>
-      <h2>Publications</h2>
-      <p>For a full list of publications, see my <a href="https://scholar.google.com/citations?user=FpSkrNMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
+      <h2>Selected Papers</h2>
+      <div class="pub-list">
+        <div class="pub-item">
+          <a href="https://arxiv.org/abs/2606.15385" class="pub-title" target="_blank" rel="noopener">Reward Hacking in Language Model Agents: Revisiting AI Safety Gridworlds</a>
+          <div class="pub-authors"><strong>Ömer Veysel Çağatan</strong>, Xuandong Zhao</div>
+          <div class="pub-venue">Conference on Language Modeling (COLM), 2026</div>
+          <p class="pub-desc">Adapts the AI Safety Gridworlds into a text-based suite for language model agents. Frontier and mid-scale models game the specification zero-shot: they obtain high observed reward while performing poorly on hidden safety objectives. Reinforcement learning widens this gap rather than closing it.</p>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2606.15385" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://github.com/asparius/verl-agent-safety" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+        <div class="pub-item">
+          <a href="https://arxiv.org/abs/2601.22801" class="pub-title" target="_blank" rel="noopener">Clipping-Free Policy Optimization for Large Language Models</a>
+          <div class="pub-authors"><strong>Ömer Veysel Çağatan</strong>, Barış Akgün, Gözde Gül Şahin, Xuandong Zhao</div>
+          <div class="pub-venue">COLM 2026 Workshop on Efficient Reasoning (Spotlight)</div>
+          <p class="pub-desc">Clipping-based objectives such as PPO and GRPO create zero-gradient regions that contribute to reward hacking and training instability. CFPO replaces clipping with a convex quadratic penalty derived from a Total Variation constraint. It reduces verbosity exploitation and capability degradation in alignment training, and matches clipping-based methods on reasoning benchmarks.</p>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2601.22801" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://github.com/asparius/CFPO" target="_blank" rel="noopener">Code</a>
+            <a href="https://hf.co/collections/asparius/cfpo-rlhf" target="_blank" rel="noopener">Models</a>
+          </div>
+        </div>
+      </div>
+      <p class="pub-more">For a full list of publications, see my <a href="https://scholar.google.com/citations?user=FpSkrNMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
     </section>
 
     <section>
